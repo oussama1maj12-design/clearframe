@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearframe — Protect image privacy. Optimize every pixel.</title>
+  <meta name="description" content="Remove GPS and camera metadata from your photos, compress, convert and resize them. Content credentials (C2PA) are always respected. Images are never stored.">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Clearframe home"><img src="/logo.svg" alt="" width="34" height="34"><span>Clearframe</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#tool">Tool</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Private by design</p>
+        <h1>Share photos, <span class="grad">not your location.</span></h1>
+        <p class="lead">Strip GPS, camera and other hidden details from your images, then compress, convert and resize them. Content credentials (C2PA) are never removed.</p>
+        <a class="btn btn-primary btn-lg" href="#tool">Clean my images</a>
+        <ul class="trust">
+          <li>No account</li><li>Never stored</li><li>JPG · PNG · WebP</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tool" class="container tool">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose images or drop them here">
+        <div class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <p class="dz-title">Drop images here, or <span class="link">browse</span></p>
+        <p class="dz-sub">JPG, PNG or WebP · up to <span id="maxMb">25</span> MB each · up to 30 images</p>
+        <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden>
+      </div>
+      <div id="notices" class="notices" role="alert" aria-live="polite"></div>
+
+      <div class="workspace" id="workspace" hidden>
+        <aside class="panel settings" aria-label="Settings">
+          <h2>Settings</h2>
+
+          <fieldset class="seg" aria-label="What to do">
+            <legend class="sr-only">What to do</legend>
+            <label><input type="radio" name="mode" value="optimize" checked><span>Clean + optimize</span></label>
+            <label><input type="radio" name="mode" value="metadata"><span>Clean only (lossless)</span></label>
+          </fieldset>
+
+          <p class="always-on"><span class="check" aria-hidden="true">✓</span> Private metadata is always removed</p>
+
+          <div id="optimizeOptions" class="options">
+            <label class="field">Output format
+              <select id="format">
+                <option value="original">Keep original format</option>
+                <option value="webp">WebP (smallest)</option>
+                <option value="jpeg">JPG</option>
+                <option value="png">PNG (lossless)</option>
+              </select>
+            </label>
+
+            <label class="field">Quality <output id="qualityOut">80</output>
+              <input id="quality" type="range" min="1" max="100" value="80">
+              <span class="hint" id="qualityHint">Lower = smaller file. 75–85 looks great for most photos.</span>
+            </label>
+
+            <div class="field">Resize (optional)
+              <div class="dims">
+                <input id="width" type="number" min="1" max="16000" inputmode="numeric" placeholder="Max width" aria-label="Maximum width in pixels">
+                <span aria-hidden="true">×</span>
+                <input id="height" type="number" min="1" max="16000" inputmode="numeric" placeholder="Max height" aria-label="Maximum height in pixels">
+              </div>
+              <span class="hint">Keeps the proportions. Images are never enlarged.</span>
+            </div>
+          </div>
+
+          <p class="callout" id="c2paNote"><strong>About credentials:</strong> images with C2PA content credentials or AI-origin markers are never compressed, converted or resized, because that would destroy the credentials.</p>
+
+          <button id="processBtn" class="btn btn-primary btn-block" type="button">Process images</button>
+          <div id="overall" class="overall" hidden>
+            <div class="bar"><div id="overallFill" class="bar-fill"></div></div>
+            <p id="overallText" class="hint"></p>
+          </div>
+        </aside>
+
+        <div class="results-col">
+          <div class="results-head">
+            <h2 id="listTitle">Your images</h2>
+            <div class="head-actions">
+              <button id="zipBtn" class="btn btn-secondary" type="button" hidden>Download all (.zip)</button>
+              <button id="clearBtn" class="btn btn-ghost" type="button">Clear all</button>
+            </div>
+          </div>
+          <p id="summary" class="summary" hidden></p>
+          <ul id="fileList" class="file-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="container section">
+      <h2 class="section-title">How it works</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Add images</h3><p>Drag in as many JPG, PNG or WebP files as you like.</p></li>
+        <li><span class="num">2</span><h3>Choose settings</h3><p>Clean only, or also compress, convert and resize.</p></li>
+        <li><span class="num">3</span><h3>Compare &amp; download</h3><p>See before and after, what was removed, and how much space you saved.</p></li>
+      </ol>
+    </section>
+
+    <section id="privacy" class="section section-tint">
+      <div class="container">
+        <h2 class="section-title">What gets removed — and what never does</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>Removed</h3>
+            <ul class="tick">
+              <li>GPS location</li><li>Camera, lens and serial numbers</li><li>Date and time taken</li>
+              <li>Editing software, author and copyright text</li><li>Captions, comments and embedded thumbnails</li><li>XMP and IPTC details, PNG text notes</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Kept</h3>
+            <ul class="tick keep">
+              <li>C2PA content credentials</li><li>AI-origin markers (such as IPTC “digital source type”)</li><li>Colour profile and rotation, so the image still looks right</li>
+            </ul>
+            <p class="hint">Clearframe is a privacy and optimization tool. It does not remove or alter provenance information.</p>
+          </div>
+        </div>
+        <p class="privacy-line"><strong>Your images are not stored.</strong> They are processed in memory and discarded as soon as your result is sent. Nothing is written to disk, and file names and contents are never logged.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="container section">
+      <h2 class="section-title">Questions</h2>
+      <details><summary>Does cleaning change how my photo looks?</summary><p>“Clean only” mode edits the file’s labels, not its pixels, so the picture is identical. “Clean + optimize” creates a new, smaller file; at quality 75–85 the difference is usually invisible.</p></details>
+      <details><summary>What happens to C2PA content credentials?</summary><p>Clearframe never deletes them. If an image has credentials or an AI-origin marker, it is not compressed, converted or resized (re-encoding would erase them) and only private metadata is removed. One honest caveat: credentials are digitally signed over the whole file, so even removing a GPS tag can make a verifier report that the file changed since signing. Keep your original file if you need to prove provenance.</p></details>
+      <details><summary>Why is my PNG not getting much smaller?</summary><p>PNG is lossless, so the quality slider does not apply. For photos, converting to WebP or JPG usually saves far more.</p></details>
+      <details><summary>What about transparency and animation?</summary><p>JPG cannot hold transparency, so transparent areas become white. Animated WebP stays animated only when the output is WebP; otherwise just the first frame is kept. You are told whenever this happens.</p></details>
+      <details><summary>Is there a size limit?</summary><p>Each image can be up to <span class="maxMbText">25</span> MB and 100 megapixels, with up to 30 images at a time.</p></details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/"><img src="/logo.svg" alt="" width="28" height="28"><span>Clearframe</span></a>
+      <p>Protect image privacy. Optimize every pixel.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

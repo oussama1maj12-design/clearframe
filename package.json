@@ -1,0 +1,20 @@
+{
+  "name": "clearframe",
+  "version": "1.0.0",
+  "description": "Privacy-first image metadata cleaner and optimizer that preserves C2PA content credentials",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node e2e/run.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
